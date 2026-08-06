@@ -1,0 +1,1031 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Registration Form</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1.5rem;
+        background: radial-gradient(
+          ellipse at 10% 20%,
+          #0f0c29,
+          #302b63,
+          #24243e
+        );
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background:
+          radial-gradient(
+            circle at 30% 40%,
+            rgba(120, 80, 255, 0.15) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            circle at 70% 60%,
+            rgba(0, 200, 255, 0.1) 0%,
+            transparent 50%
+          );
+        animation: rotateBg 40s linear infinite;
+        z-index: 0;
+      }
+
+      @keyframes rotateBg {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .floating-shapes {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .floating-shapes span {
+        position: absolute;
+        display: block;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.03);
+        animation: float 20s infinite ease-in-out;
+      }
+
+      .floating-shapes span:nth-child(1) {
+        width: 300px;
+        height: 300px;
+        top: -80px;
+        left: -80px;
+        animation-delay: 0s;
+      }
+      .floating-shapes span:nth-child(2) {
+        width: 200px;
+        height: 200px;
+        bottom: -60px;
+        right: -60px;
+        animation-delay: -5s;
+        background: rgba(100, 70, 255, 0.06);
+      }
+      .floating-shapes span:nth-child(3) {
+        width: 150px;
+        height: 150px;
+        top: 50%;
+        left: -50px;
+        animation-delay: -10s;
+        background: rgba(0, 200, 255, 0.05);
+      }
+      .floating-shapes span:nth-child(4) {
+        width: 250px;
+        height: 250px;
+        bottom: 20%;
+        right: -100px;
+        animation-delay: -7s;
+        background: rgba(255, 100, 200, 0.04);
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        25% {
+          transform: translate(30px, -40px) scale(1.05);
+        }
+        50% {
+          transform: translate(-20px, 20px) scale(0.95);
+        }
+        75% {
+          transform: translate(40px, 30px) scale(1.02);
+        }
+      }
+
+      .form-wrapper {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 880px;
+        background: rgba(255, 255, 255, 0.07);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border-radius: 40px;
+        padding: 3rem 3.2rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow:
+          0 40px 80px rgba(0, 0, 0, 0.6),
+          0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+        transition: all 0.4s ease;
+      }
+
+      @media (max-width: 640px) {
+        .form-wrapper {
+          padding: 2rem 1.4rem;
+          border-radius: 28px;
+        }
+      }
+
+      .form-header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+      }
+
+      .form-header .logo-wrap {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #7c5cfc, #5c6cfc);
+        border-radius: 24px;
+        color: #fff;
+        font-size: 36px;
+        margin-bottom: 1rem;
+        box-shadow: 0 16px 40px rgba(92, 108, 252, 0.35);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .form-header .logo-wrap:hover {
+        transform: scale(1.05) rotate(-2deg);
+        box-shadow: 0 20px 50px rgba(92, 108, 252, 0.5);
+      }
+
+      .form-header h1 {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #fff;
+        letter-spacing: -0.03em;
+        text-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .form-header h1 span {
+        background: linear-gradient(135deg, #a78bfa, #7c5cfc);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .form-header p {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 1rem;
+        font-weight: 400;
+        margin-top: 0.3rem;
+      }
+
+      .form-header .divider {
+        width: 80px;
+        height: 4px;
+        border-radius: 4px;
+        background: linear-gradient(90deg, #7c5cfc, #a78bfa, #7c5cfc);
+        margin: 0.8rem auto 0;
+        background-size: 200% 100%;
+        animation: shimmer 3s ease-in-out infinite;
+      }
+
+      @keyframes shimmer {
+        0%,
+        100% {
+          background-position: 0% 0%;
+        }
+        50% {
+          background-position: 100% 0%;
+        }
+      }
+
+      .progress-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 2.2rem;
+        padding: 0 0.2rem;
+        position: relative;
+      }
+
+      .progress-bar::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 30px;
+        right: 30px;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-50%);
+        border-radius: 2px;
+      }
+
+      .progress-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.3rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      .progress-step .step-circle {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.06);
+        border: 2px solid rgba(255, 255, 255, 0.12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.3);
+        font-size: 14px;
+        font-weight: 700;
+        transition: all 0.4s ease;
+      }
+
+      .progress-step.active .step-circle {
+        background: linear-gradient(135deg, #7c5cfc, #5c6cfc);
+        border-color: #7c5cfc;
+        color: #fff;
+        box-shadow: 0 8px 24px rgba(92, 108, 252, 0.4);
+        transform: scale(1.05);
+      }
+
+      .progress-step .step-label {
+        font-size: 0.65rem;
+        color: rgba(255, 255, 255, 0.35);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        transition: color 0.3s ease;
+      }
+
+      .progress-step.active .step-label {
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      @media (max-width: 500px) {
+        .progress-step .step-label {
+          display: none;
+        }
+        .progress-step .step-circle {
+          width: 32px;
+          height: 32px;
+          font-size: 12px;
+        }
+        .progress-bar::before {
+          left: 20px;
+          right: 20px;
+        }
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.6rem;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.4rem 2rem;
+      }
+
+      .form-row.full-width {
+        grid-template-columns: 1fr;
+      }
+
+      @media (max-width: 640px) {
+        .form-row {
+          grid-template-columns: 1fr;
+          gap: 1.2rem;
+        }
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      .form-group label {
+        font-weight: 600;
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.7);
+        letter-spacing: 0.02em;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        text-transform: uppercase;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+      }
+
+      .form-group label .required {
+        color: #f87171;
+        font-weight: 700;
+      }
+
+      .form-group label i {
+        color: #7c5cfc;
+        font-size: 0.75rem;
+        width: 18px;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 0.95rem;
+        padding: 0.85rem 1.2rem;
+        border: 1.5px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.04);
+        color: #fff;
+        outline: none;
+        transition: all 0.3s ease;
+        width: 100%;
+        backdrop-filter: blur(4px);
+      }
+
+      .form-group input::placeholder,
+      .form-group textarea::placeholder {
+        color: rgba(255, 255, 255, 0.25);
+        font-weight: 400;
+        font-size: 0.9rem;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        border-color: #7c5cfc;
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow:
+          0 0 0 4px rgba(124, 92, 252, 0.15),
+          0 8px 30px rgba(0, 0, 0, 0.2);
+        transform: translateY(-1px);
+      }
+
+      .form-group input:hover,
+      .form-group select:hover,
+      .form-group textarea:hover {
+        border-color: rgba(255, 255, 255, 0.15);
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 90px;
+        line-height: 1.6;
+      }
+
+      .form-group select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23a78bfa' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1.2rem center;
+        background-size: 12px 8px;
+        cursor: pointer;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .form-group select option {
+        background: #1a1a2e;
+        color: #fff;
+      }
+
+      .form-group input[type="file"] {
+        padding: 0.7rem 1rem;
+        background: rgba(255, 255, 255, 0.03);
+        border-style: dashed;
+        border-color: rgba(255, 255, 255, 0.12);
+        cursor: pointer;
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      .form-group input[type="file"]::file-selector-button {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 600;
+        font-size: 0.75rem;
+        padding: 0.5rem 1.2rem;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #7c5cfc, #5c6cfc);
+        color: #fff;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-right: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .form-group input[type="file"]::file-selector-button:hover {
+        transform: scale(1.03);
+        box-shadow: 0 8px 20px rgba(92, 108, 252, 0.35);
+      }
+
+      .radio-group,
+      .checkbox-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem 2rem;
+        padding-top: 0.3rem;
+      }
+
+      .radio-group label,
+      .checkbox-group label {
+        font-weight: 500;
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.75);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        cursor: pointer;
+        transition: color 0.2s ease;
+        text-transform: none;
+        letter-spacing: 0;
+        font-size: 0.9rem;
+      }
+
+      .radio-group label:hover,
+      .checkbox-group label:hover {
+        color: #fff;
+      }
+
+      .radio-group input[type="radio"],
+      .checkbox-group input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: #7c5cfc;
+        cursor: pointer;
+        flex-shrink: 0;
+        margin: 0;
+        filter: drop-shadow(0 0 4px rgba(124, 92, 252, 0.2));
+      }
+
+      .checkbox-group {
+        gap: 0.7rem 1.8rem;
+      }
+
+      .hint {
+        font-size: 0.7rem;
+        color: rgba(255, 255, 255, 0.3);
+        margin-top: 0.15rem;
+        font-weight: 400;
+        letter-spacing: 0.02em;
+      }
+
+      .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 1.2rem;
+        justify-content: center;
+        padding-top: 0.8rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .btn {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 700;
+        font-size: 0.95rem;
+        padding: 0.9rem 2.8rem;
+        border: none;
+        border-radius: 60px;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        justify-content: center;
+        min-width: 150px;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 0.06em;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #7c5cfc, #5c6cfc);
+        color: #fff;
+        box-shadow: 0 12px 30px rgba(92, 108, 252, 0.35);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 20px 45px rgba(92, 108, 252, 0.45);
+      }
+
+      .btn-primary:active {
+        transform: translateY(0) scale(0.98);
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.06);
+        color: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(4px);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+        transform: translateY(-3px);
+        border-color: rgba(255, 255, 255, 0.15);
+      }
+
+      .btn-secondary:active {
+        transform: translateY(0);
+      }
+
+      .btn i {
+        font-size: 1rem;
+      }
+
+      @media (max-width: 480px) {
+        .btn {
+          min-width: 120px;
+          padding: 0.8rem 1.6rem;
+          font-size: 0.7rem;
+        }
+        .form-actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+      }
+
+      .form-group input:invalid:not(:placeholder-shown),
+      .form-group select:invalid:not(:placeholder-shown),
+      .form-group textarea:invalid:not(:placeholder-shown) {
+        border-color: #f87171;
+      }
+
+      .form-group input:invalid:not(:placeholder-shown):focus,
+      .form-group select:invalid:not(:placeholder-shown):focus,
+      .form-group textarea:invalid:not(:placeholder-shown):focus {
+        box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.15);
+      }
+
+      .form-group input:valid:not(:placeholder-shown),
+      .form-group select:valid:not(:placeholder-shown),
+      .form-group textarea:valid:not(:placeholder-shown) {
+        border-color: rgba(52, 211, 153, 0.4);
+      }
+
+      .form-footer {
+        text-align: center;
+        margin-top: 1.6rem;
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.25);
+        border-top: 1px solid rgba(255, 255, 255, 0.04);
+        padding-top: 1.4rem;
+        letter-spacing: 0.03em;
+      }
+
+      .form-footer i {
+        color: rgba(255, 255, 255, 0.15);
+      }
+
+      .form-footer .required {
+        color: #f87171;
+      }
+
+      input[type="number"]::-webkit-inner-spin-button,
+      input[type="number"]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+      input[type="number"] {
+        -moz-appearance: textfield;
+      }
+
+      @media (max-width: 420px) {
+        .form-header h1 {
+          font-size: 1.6rem;
+        }
+        .radio-group,
+        .checkbox-group {
+          gap: 0.5rem 1.2rem;
+        }
+        .radio-group label,
+        .checkbox-group label {
+          font-size: 0.8rem;
+        }
+        .form-wrapper {
+          padding: 1.6rem 1rem;
+        }
+      }
+
+      .input-icon-wrap {
+        position: relative;
+      }
+
+      .input-icon-wrap .icon-abs {
+        position: absolute;
+        right: 1.2rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: rgba(255, 255, 255, 0.15);
+        font-size: 0.9rem;
+        pointer-events: none;
+        transition: color 0.3s ease;
+      }
+
+      .input-icon-wrap input:focus + .icon-abs {
+        color: #7c5cfc;
+      }
+
+      .form-group .field-status {
+        position: absolute;
+        right: 1.2rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 0.8rem;
+        color: rgba(52, 211, 153, 0.6);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .form-group input:valid:not(:placeholder-shown) ~ .field-status {
+        opacity: 1;
+      }
+
+      .form-group {
+        position: relative;
+      }
+
+      .form-group input:not(:placeholder-shown) ~ .field-status {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="floating-shapes">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="form-wrapper">
+      <header class="form-header">
+        <div class="logo-wrap">
+          <i class="fas fa-user-graduate"></i>
+        </div>
+        <h1>Student <span>Registration</span></h1>
+        <p>Create your academic profile in seconds</p>
+        <div class="divider"></div>
+      </header>
+
+      <div class="progress-bar">
+        <div class="progress-step active">
+          <div class="step-circle">1</div>
+          <span class="step-label">Personal</span>
+        </div>
+        <div class="progress-step">
+          <div class="step-circle">2</div>
+          <span class="step-label">Address</span>
+        </div>
+        <div class="progress-step">
+          <div class="step-circle">3</div>
+          <span class="step-label">Academic</span>
+        </div>
+        <div class="progress-step">
+          <div class="step-circle">4</div>
+          <span class="step-label">Security</span>
+        </div>
+      </div>
+
+      <form action="#" method="POST" enctype="multipart/form-data" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fullName"
+              ><i class="fas fa-user"></i> Full Name
+              <span class="required">*</span></label
+            >
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              placeholder="e.g. Rahul Sharma"
+              required
+              autofocus
+            />
+          </div>
+          <div class="form-group">
+            <label for="email"
+              ><i class="fas fa-envelope"></i> Email Address
+              <span class="required">*</span></label
+            >
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="student@example.com"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="mobile"
+              ><i class="fas fa-phone-alt"></i> Mobile Number
+              <span class="required">*</span></label
+            >
+            <input
+              type="tel"
+              id="mobile"
+              name="mobile"
+              placeholder="9876543210"
+              pattern="[0-9]{10}"
+              maxlength="10"
+              required
+            />
+            <span class="hint">10-digit mobile number</span>
+          </div>
+          <div class="form-group">
+            <label for="dob"
+              ><i class="fas fa-calendar-alt"></i> Date of Birth
+              <span class="required">*</span></label
+            >
+            <input type="date" id="dob" name="dob" required />
+          </div>
+        </div>
+
+        <div class="form-row full-width">
+          <div class="form-group">
+            <label
+              ><i class="fas fa-venus-mars"></i> Gender
+              <span class="required">*</span></label
+            >
+            <div class="radio-group">
+              <label
+                ><input type="radio" name="gender" value="male" required />
+                Male</label
+              >
+              <label
+                ><input type="radio" name="gender" value="female" />
+                Female</label
+              >
+              <label
+                ><input type="radio" name="gender" value="other" /> Other</label
+              >
+              <label
+                ><input type="radio" name="gender" value="prefer-not" /> Prefer
+                not to say</label
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row full-width">
+          <div class="form-group">
+            <label for="address"
+              ><i class="fas fa-home"></i> Address
+              <span class="required">*</span></label
+            >
+            <textarea
+              id="address"
+              name="address"
+              placeholder="Enter your permanent address..."
+              required
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="city"
+              ><i class="fas fa-city"></i> City
+              <span class="required">*</span></label
+            >
+            <input
+              type="text"
+              id="city"
+              name="city"
+              placeholder="e.g. Mumbai"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="state"
+              ><i class="fas fa-map-marker-alt"></i> State
+              <span class="required">*</span></label
+            >
+            <input
+              type="text"
+              id="state"
+              name="state"
+              placeholder="e.g. Maharashtra"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pincode"
+              ><i class="fas fa-mail-bulk"></i> PIN Code
+              <span class="required">*</span></label
+            >
+            <input
+              type="number"
+              id="pincode"
+              name="pincode"
+              placeholder="400001"
+              pattern="[0-9]{6}"
+              min="100000"
+              max="999999"
+              required
+            />
+            <span class="hint">6-digit PIN code</span>
+          </div>
+          <div class="form-group">
+            <label for="course"
+              ><i class="fas fa-graduation-cap"></i> Course Selection
+              <span class="required">*</span></label
+            >
+            <select id="course" name="course" required>
+              <option value="" disabled selected>— Select a course —</option>
+              <option value="bca">
+                Bachelor of Computer Applications (BCA)
+              </option>
+              <option value="btech-cs">B.Tech Computer Science</option>
+              <option value="btech-it">B.Tech Information Technology</option>
+              <option value="mca">Master of Computer Applications (MCA)</option>
+              <option value="mtech-cs">M.Tech Computer Science</option>
+              <option value="bba">
+                Bachelor of Business Administration (BBA)
+              </option>
+              <option value="bcom">Bachelor of Commerce (B.Com)</option>
+              <option value="ba-eng">BA English Literature</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row full-width">
+          <div class="form-group">
+            <label
+              ><i class="fas fa-code"></i> Skills
+              <span class="required">*</span></label
+            >
+            <div class="checkbox-group">
+              <label
+                ><input type="checkbox" name="skills" value="html" />
+                HTML</label
+              >
+              <label
+                ><input type="checkbox" name="skills" value="css" /> CSS</label
+              >
+              <label
+                ><input type="checkbox" name="skills" value="javascript" />
+                JavaScript</label
+              >
+              <label
+                ><input type="checkbox" name="skills" value="python" />
+                Python</label
+              >
+              <label
+                ><input type="checkbox" name="skills" value="java" />
+                Java</label
+              >
+              <label
+                ><input type="checkbox" name="skills" value="cplusplus" />
+                C++</label
+              >
+              <label
+                ><input type="checkbox" name="skills" value="react" />
+                React</label
+              >
+              <label
+                ><input type="checkbox" name="skills" value="nodejs" />
+                Node.js</label
+              >
+            </div>
+            <span class="hint">Select all that apply</span>
+          </div>
+        </div>
+
+        <div class="form-row full-width">
+          <div class="form-group">
+            <label for="resume"
+              ><i class="fas fa-file-pdf"></i> Upload Resume
+              <span class="required">*</span></label
+            >
+            <input
+              type="file"
+              id="resume"
+              name="resume"
+              accept=".pdf,.doc,.docx"
+              required
+            />
+            <span class="hint">Accepted: PDF, DOC, DOCX (max 5MB)</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="password"
+              ><i class="fas fa-lock"></i> Password
+              <span class="required">*</span></label
+            >
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Min 8 characters"
+              minlength="8"
+              required
+            />
+            <span class="hint">At least 8 characters</span>
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword"
+              ><i class="fas fa-check-circle"></i> Confirm Password
+              <span class="required">*</span></label
+            >
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              placeholder="Re-enter password"
+              minlength="8"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="reset" class="btn btn-secondary">
+            <i class="fas fa-undo-alt"></i> Reset
+          </button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-paper-plane"></i> Submit
+          </button>
+        </div>
+      </form>
+
+      <footer class="form-footer">
+        <i class="fas fa-shield-alt" style="margin-right: 0.4rem"></i>
+        Your information is secure &bull; All fields marked with
+        <span class="required">*</span> are required
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        const password = document.getElementById("password");
+        const confirm = document.getElementById("confirmPassword");
+        const form = document.querySelector("form");
+
+        function validatePasswordMatch() {
+          if (password.value !== confirm.value) {
+            confirm.setCustomValidity("Passwords do not match.");
+          } else {
+            confirm.setCustomValidity("");
+          }
+        }
+
+        password.addEventListener("input", validatePasswordMatch);
+        confirm.addEventListener("input", validatePasswordMatch);
+
+        form.addEventListener("submit", function (e) {
+          validatePasswordMatch();
+          if (password.value !== confirm.value) {
+            e.preventDefault();
+            alert("Passwords do not match. Please try again.");
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
